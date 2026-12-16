@@ -66,7 +66,7 @@ mkdir -p ${OUTPUT_DIR}
 
 # Exporting more necessary variabls
 source ${SCRIPTS_DIR}/export-host-variables.sh
-source ${SCRIPTS_DIR}/parse-arguments.sh
+source ${SCRIPTS_DIR}/parse-arguments.sh "$@"
 
 # Treating FFmpeg as just a module to build after its dependencies
 COMPONENTS_TO_BUILD=${EXTERNAL_LIBRARIES[@]}
