@@ -81,8 +81,8 @@ jobs:
           # Install nasm for x86/x86_64 assembly building
           apt-get update && apt-get install -y nasm
 
-          # Disable ASM for x86_64 to avoid yasm incompatibility on hosted runners
-          sed -i '/--x86asmexe=\${FAM_YASM}/d' ffmpeg-android-maker/scripts/ffmpeg/build.sh
+          # Disable ASM for x86_64 to avoid yasm/nasm incompatibility on hosted runners
+          sed -i 's/--x86asmexe=\${FAM_YASM}/--disable-asm/' ffmpeg-android-maker/scripts/ffmpeg/build.sh
 
           pushd ffmpeg-android-maker
 
