@@ -1,0 +1,35 @@
+name: monthly ffmpeg version check
+
+on:
+  schedule:
+    - cron: '0 9 1 * *'  # First of every month at 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-versions:
+    name: Check for new FFmpeg versions
+    runs-on: ubuntu-22.04
+    outputs:
+      updated: ${{ steps.check.outputs.updated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check for new FFmpeg versions
+        id: check
+        run: |
+          output=$(./scripts/check_ffmpeg_versions.sh)
+          echo "updated=${output}" >> $GITHUB_OUTPUT
+
+      - name: Commit and push version updates
+        if: steps.check.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ffmpeg_versions.txt
+          git commit -m "chore: update FFmpeg versions $(date +%F)"
+          git push origin main
