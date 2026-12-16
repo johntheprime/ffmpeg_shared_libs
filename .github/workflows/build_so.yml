@@ -62,11 +62,11 @@ jobs:
           if [ -d "/usr/local/lib/android/sdk/ndk" ]; then
             export ANDROID_NDK_HOME="/usr/local/lib/android/sdk/ndk/latest"
           else
-            yes | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "ndk;26.1.10909125"
+            ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "ndk;26.1.10909125"
             export ANDROID_NDK_HOME="${ANDROID_SDK_ROOT}/ndk/26.1.10909125"
           fi
           # Install CMake 3.22.1 for FFmpeg build
-          yes | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "cmake;3.22.1"
+          ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "cmake;3.22.1"
           echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME}" >> "$GITHUB_ENV"
 
       - name: Display NDK HOME, SDK HOME etc.
