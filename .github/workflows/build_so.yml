@@ -24,7 +24,7 @@ jobs:
             echo "versions=[\"${{ github.event.inputs.versions }}\"]" >> $GITHUB_OUTPUT
           else
             mapfile -t vers < ffmpeg_versions.txt
-            json=$(printf '%s\n' "${vers[@]}" | jq -R . | jq -s .)
+            json=$(printf '%s\n' "${vers[@]}" | jq -R . | jq -c -s .)
             echo "versions=$json" >> $GITHUB_OUTPUT
           fi
 
