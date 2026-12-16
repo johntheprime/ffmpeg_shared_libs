@@ -78,9 +78,6 @@ jobs:
         run: |
           git submodule update --init --recursive
 
-          # Patch sysroot path for modern NDK layout (ndk root sysroot, not toolchains/.../sysroot)
-          sed -i 's|export SYSROOT_PATH=${TOOLCHAIN_PATH}/sysroot|export SYSROOT_PATH=${ANDROID_NDK_HOME}/sysroot|' ffmpeg-android-maker/scripts/export-build-variables.sh
-
           pushd ffmpeg-android-maker
 
           chmod +x ffmpeg-android-maker.sh
