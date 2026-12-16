@@ -78,10 +78,13 @@ jobs:
         run: |
           git submodule update --init --recursive
 
+          # Disable ASM for x86_64 to avoid yasm incompatibility on hosted runners
+          sed -i '/--x86asmexe=\${FAM_YASM}/d' ffmpeg-android-maker/scripts/ffmpeg/build.sh
+
           pushd ffmpeg-android-maker
 
           chmod +x ffmpeg-android-maker.sh
-          ./ffmpeg-android-maker.sh --source-tar=${{ matrix.version }} --target-abis=arm64-v8a,x86_64
+          ./ffmpeg-android-maker.sh --source-tar=${{ matrix.version }}
 
           popd
 
