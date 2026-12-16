@@ -14,7 +14,7 @@ else
 fi
 
 export TOOLCHAIN_PATH=${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/${HOST_TAG}
-export SYSROOT_PATH=${TOOLCHAIN_PATH}/sysroot
+export SYSROOT_PATH=${ANDROID_NDK_HOME}/sysroot
 
 TARGET_TRIPLE_MACHINE_CC=
 CPU_FAMILY=
