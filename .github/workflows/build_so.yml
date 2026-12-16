@@ -81,7 +81,7 @@ jobs:
           pushd ffmpeg-android-maker
 
           chmod +x ffmpeg-android-maker.sh
-          ./ffmpeg-android-maker.sh --source-tar=${{ matrix.version }}
+          ./ffmpeg-android-maker.sh --source-tar=${{ matrix.version }} --target-abis=arm64-v8a,x86_64
 
           popd
 
