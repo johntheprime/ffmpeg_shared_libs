@@ -58,9 +58,9 @@ jobs:
       - name: Install NDK and CMake
         shell: bash
         run: |
-          # Install NDK 26.1.10909125 via sdkmanager (licenses already accepted by setup-android)
-          ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "ndk;26.1.10909125"
-          export ANDROID_NDK_HOME="${ANDROID_SDK_ROOT}/ndk/26.1.10909125"
+          # Install NDK r21 (21.1.6352462) which supports 32-bit ABIs
+          ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "ndk;21.1.6352462"
+          export ANDROID_NDK_HOME="${ANDROID_SDK_ROOT}/ndk/21.1.6352462"
           # Install CMake 3.22.1 for FFmpeg build
           ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "cmake;3.22.1"
           echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME}" >> "$GITHUB_ENV"
