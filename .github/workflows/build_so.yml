@@ -50,21 +50,17 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK (platform-tools only)
+      - name: Set up Android SDK and install NDK/CMake
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
 
-      - name: Set ANDROID_NDK_HOME and install CMake
+      - name: Install NDK and CMake
         shell: bash
         run: |
-          # Use pre-installed NDK path or install via sdkmanager
-          if [ -d "/usr/local/lib/android/sdk/ndk" ]; then
-            export ANDROID_NDK_HOME="/usr/local/lib/android/sdk/ndk/latest"
-          else
-            ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "ndk;26.1.10909125"
-            export ANDROID_NDK_HOME="${ANDROID_SDK_ROOT}/ndk/26.1.10909125"
-          fi
+          # Install NDK 26.1.10909125 via sdkmanager (licenses already accepted by setup-android)
+          ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "ndk;26.1.10909125"
+          export ANDROID_NDK_HOME="${ANDROID_SDK_ROOT}/ndk/26.1.10909125"
           # Install CMake 3.22.1 for FFmpeg build
           ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "cmake;3.22.1"
           echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME}" >> "$GITHUB_ENV"
